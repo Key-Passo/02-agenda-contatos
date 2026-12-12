@@ -1,37 +1,60 @@
 package br.edu.principal;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.SQLException;
 import java.util.Scanner;
 
+import br.edu.conexao.Conexao;
+import br.edu.conexao.InicializadorBanco;
 import br.edu.controle.AgendaController;
 import br.edu.dao.ContatoDAO;
-import br.edu.modelo.Contato;
 import br.edu.visao.AgendaView;
 
 public class Principal {
-	
-	public static void main(String[] args) {
 
-		// Criar a coleção de contatos
-        List<Contato> contatos = new ArrayList<>();
+    public static void main(String[] args) {
 
-        // Criar o DAO e carregar os contatos
-        ContatoDAO dao = new ContatoDAO("contatos.txt");
-        dao.carregarContatos(contatos);
+        Conexao conexao = new Conexao();
 
-        // Criar o Controller
-        AgendaController controller =
-                new AgendaController(contatos, dao);
+        InicializadorBanco inicializador = new InicializadorBanco(conexao);
 
-        // Criar a View
         Scanner sc = new Scanner(System.in);
-        AgendaView view = new AgendaView(sc, controller);
 
-        // Iniciar a aplicação
-        view.iniciar();
+        AgendaView view = new AgendaView(sc);
 
-        // Liberar o recurso de entrada
-        sc.close();
-    }	
+        try {
+            // Verificar o banco de dados
+            if (!inicializador.bancoExiste()) {
+
+                boolean autorizacao = view.confirmarCriacaoBanco();
+                if (!inicializador.prepararBanco(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
+            // Verificar a tabela
+            if (!inicializador.tabelaExiste()) {
+
+                boolean autorizacao = view.confirmarCriacaoTabela();
+                if (!inicializador.prepararTabela(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
+
+            // Inicializar o DAO
+            ContatoDAO dao = new ContatoDAO(conexao);
+
+            // Inicializar o Controller
+            AgendaController controller = new AgendaController(dao);
+
+            // Associar o Controller à View
+            view.setController(controller);
+
+            // Iniciar a aplicação
+            view.iniciar();
+
+        } catch (SQLException e) {
+            System.out.println("Erro na inicialização: " + e.getMessage());
+        }
+    }
 }

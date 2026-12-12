@@ -1,5 +1,6 @@
 package br.edu.visao;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -20,12 +21,15 @@ public class AgendaView {
         this.controller = controller;
     }
     
+    public void setController(AgendaController controller) {
+        this.controller = controller;
+    }
+    
     public void mostrarInicializacao() {
 
         System.out.println("================================");
         System.out.println("       AGENDA DE CONTATOS       ");
         System.out.println("================================");
-        System.out.println("Versão: V5.1.0");
     }
 
     public void mostrarMenu() {
@@ -39,6 +43,22 @@ public class AgendaView {
         System.out.println("6 - Sair");
         System.out.println("7 - Sobre");
     }
+    
+    public int selecionarTipoPesquisa() {
+
+        System.out.println("\n=== LOCALIZAR CONTATO ===");
+        System.out.println("1 - Buscar por ID");
+        System.out.println("2 - Buscar por nome");
+        System.out.println("0 - Voltar");
+
+        System.out.print("Escolha uma opção: ");
+
+        try {
+            return Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
 
     public int selecionarOpcao() {
 
@@ -48,6 +68,89 @@ public class AgendaView {
         sc.nextLine();
 
         return opcao;
+    }
+    
+    public int lerIdContato() {
+
+        System.out.print("Informe o ID do contato: ");
+
+        try {
+            return Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+    
+    public Contato localizarContato() throws SQLException {
+
+        int tipo = selecionarTipoPesquisa();
+
+        if (tipo == 0) {
+            return null;
+        }
+
+        if (tipo == 1) {
+
+            int id = lerIdContato();
+
+            if (id <= 0) {
+                mostrarMensagem("ID inválido!");
+                return null;
+            }
+
+            Contato contato = controller.pesquisarContatoPorId(id);
+
+            mostrarResultadoPesquisa(contato);
+
+            return contato;
+        }
+
+        if (tipo == 2) {
+
+            System.out.print("Informe o nome: ");
+            String nome = sc.nextLine().trim();
+
+            if (nome.isEmpty()) {
+                mostrarMensagem("Nome não pode ser vazio!");
+                return null;
+            }
+
+            List<Contato> contatos = controller.pesquisarContatosPorNome(nome);
+
+            if (contatos.isEmpty()) {
+                mostrarMensagem("Nenhum contato encontrado!");
+                return null;
+            }
+
+            mostrarContatos(contatos);
+            System.out.print( "Informe o ID do contato desejado (0 para voltar): ");
+            int id;
+
+            try {
+                id = Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                mostrarMensagem("ID inválido!");
+                return null;
+            }
+
+            if (id == 0) {
+                return null;
+            }
+
+            for (Contato contato : contatos) {
+
+                if (contato.getId() == id) {
+                    return contato;
+                }
+            }
+
+            mostrarMensagem("ID não encontrado nos resultados!");
+            return null;
+        }
+
+        mostrarMensagem("Opção inválida!");
+
+        return null;
     }
     
     public void iniciar() {
@@ -86,98 +189,152 @@ public class AgendaView {
         System.out.println();
         System.out.println("=== SOBRE O SISTEMA ===");
         System.out.println("Aplicação: Agenda de Contatos");
-        System.out.println("Versão: V5.1.0");
+        System.out.println("Versão: V10.0.0");
         System.out.println("Linguagem: Java");
         System.out.println("Arquitetura: MVC");
-        System.out.println("Persistência: DAO / Arquivo TXT");
+        System.out.println("Persistência: DAO / JDBC / MySQL");
     }
     
     //Inclusão
     public void executarInclusao() {
 
-        Contato contato = lerContato();
-
-        controller.adicionarContato(contato);
-
-        mostrarMensagem("Contato adicionado com sucesso!");
-    }
+	    Contato contato = lerContato();
+	
+	    try {
+	
+	        boolean cadastrado = controller.adicionarContato(contato);
+	
+	        if (cadastrado)  mostrarMensagem("Contato adicionado com sucesso!");
+	
+	        else mostrarMensagem("Não foi possível adicionar o contato.");
+	
+	    } catch (SQLException e) {
+	        mostrarMensagem("Erro ao adicionar contato: " + e.getMessage());
+	    }
+	}
     
     //Listagem
     public void executarListagem() {
 
-        List<Contato> contatos = controller.listarContatos();
-
-        mostrarContatos(contatos);
-    }
+	    try {
+	
+	        List<Contato> contatos = controller.listarContatos();
+	        mostrarContatos(contatos);
+	
+	    } catch (SQLException e) {
+		        mostrarMensagem("Erro ao listar contatos: " + e.getMessage());
+	    }
+	}
     
     //Pesquisa
     public void executarPesquisa() {
 
-        String nome = lerNomePesquisa();
-
-        Contato contato = controller.pesquisarContato(nome);
-
-        mostrarResultadoPesquisa(contato);
-    }
+	    int tipo = selecionarTipoPesquisa();
+	
+	    try {
+	
+	        if (tipo == 0) {
+	            return;
+	        }
+	
+	        if (tipo == 1) {
+	
+	            int id = lerIdContato();
+	
+	            if (id <= 0) {
+	                mostrarMensagem("ID inválido!");
+	                return;
+	            }
+	
+	            Contato contato = controller.pesquisarContatoPorId(id);
+	
+	            mostrarResultadoPesquisa(contato);
+	
+	        } else if (tipo == 2) {
+	
+	            System.out.print("Informe o nome: ");
+	            String nome = sc.nextLine().trim();
+	
+	            if (nome.isEmpty()) {
+	                mostrarMensagem("Nome não pode ser vazio!");
+	                return;
+	            }
+	
+	            List<Contato> contatos = controller.pesquisarContatosPorNome(nome);
+	
+	            mostrarContatos(contatos);
+	
+	        } else {
+	
+	            mostrarMensagem("Opção inválida!");
+	        }
+	
+	    } catch (SQLException e) {
+	
+	        mostrarMensagem("Erro ao pesquisar contato: " + e.getMessage());
+	    }
+	}
     
     //Atualização
     public void executarAtualizacao() {
 
-        String nome = lerNomePesquisa();
-
-        Contato contato = controller.pesquisarContato(nome);
-
-        if (contato == null) {
-            mostrarMensagem("Contato não encontrado!");
-            return;
-        }
-
-        mostrarResultadoPesquisa(contato);
-
-        Contato novosDados = lerDadosAtualizacao();
-
-        boolean atualizado = controller.atualizarContato(
-                nome,
-                novosDados.getNome(),
-                novosDados.getCelular(),
-                novosDados.getEmail()
-        );
-
-        if (atualizado) {
-            mostrarMensagem("Contato atualizado com sucesso!");
-        } else {
-            mostrarMensagem("Não foi possível atualizar o contato.");
-        }
+	    try {
+	
+	        Contato contato = localizarContato();
+	
+	        if (contato == null) {
+	            return;
+	        }
+	
+	        Contato novosDados = lerDadosAtualizacao();
+	
+	        contato.setNome(novosDados.getNome());
+	        contato.setCelular(novosDados.getCelular());
+	        contato.setEmail(novosDados.getEmail());
+	
+	        boolean atualizado =
+	                controller.atualizarContato(contato);
+	
+	        if (atualizado) {
+	            mostrarMensagem("Contato atualizado com sucesso!");
+	        } else {
+	            mostrarMensagem("Não foi possível atualizar o contato.");
+	        }
+	
+	    } catch (SQLException e) {
+	        mostrarMensagem("Erro ao atualizar contato: " + e.getMessage());
+	    }
     }
     
     //Exclusão
     public void executarExclusao() {
 
-        String nome = lerNomePesquisa();
-
-        Contato contato = controller.pesquisarContato(nome);
-
-        if (contato == null) {
-            mostrarMensagem("Contato não encontrado!");
-            return;
-        }
-
-        mostrarResultadoPesquisa(contato);
-
-        if (confirmarExclusao()) {
-
-            boolean excluido = controller.excluirContato(nome);
-
-            if (excluido) {
-                mostrarMensagem("Contato excluído com sucesso!");
-            } else {
-                mostrarMensagem("Não foi possível excluir o contato.");
-            }
-
-        } else {
-            mostrarMensagem("Exclusão cancelada.");
-        }
-    }
+	    try {
+	
+	        Contato contato = localizarContato();
+	
+	        if (contato == null) {
+	            return;
+	        }
+	
+	        if (!confirmarExclusao()) {
+	            mostrarMensagem("Exclusão cancelada.");
+	            return;
+	        }
+	
+	        boolean excluido = controller.excluirContato(contato.getId());
+	
+	        if (excluido) {
+	            mostrarMensagem("Contato excluído com sucesso!");
+	        } else {
+	            mostrarMensagem("Não foi possível excluir o contato.");
+	        }
+	
+	    } catch (SQLException e) {
+	
+	        mostrarMensagem("Erro ao excluir contato: " + e.getMessage());
+	    }
+	}
     
     public Contato lerContato() {
 
@@ -263,16 +420,27 @@ public class AgendaView {
     
     public boolean executarSaida() {
 
-        boolean salvou = controller.salvarContatos();
+        mostrarEncerramento();
 
-        if (salvou) {
-            mostrarEncerramento();
-            return true;
-        }
-
-        mostrarMensagem("Erro ao salvar os contatos!");
-        mostrarMensagem("A aplicação permanecerá em execução.");
-
-        return false;
+        return true;
     }
+    
+    public boolean confirmarCriacaoBanco() {
+
+        System.out.print("O banco dbAgenda não existe. Deseja criá-lo? (S/N): ");
+
+        String resposta = sc.nextLine();
+
+        return resposta.trim().equalsIgnoreCase("S");
+    }
+    
+    public boolean confirmarCriacaoTabela() {
+
+        System.out.print("A tabela tbContato não existe. Deseja criá-la? (S/N): ");
+
+        String resposta = sc.nextLine();
+
+        return resposta.trim().equalsIgnoreCase("S");
+    }
+    
 }
