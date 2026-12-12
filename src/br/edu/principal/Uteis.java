@@ -39,6 +39,15 @@ public class Uteis {
     
     public static void sobre() {
     	JOptionPane.showMessageDialog(null, 
-    			"Desenvolvido por Hanna Sophia!");
+    			"Desenvolvido por Roger M. Sarmento!");
     }
 }
+
+
+
+
+
+
+
+
+
