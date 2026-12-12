@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="720" viewBox="0 0 1150 720">
+<rect width="1150" height="720" fill="#0D1117"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#F0F4FA">
+<rect width="1150" height="64" fill="#151B24"/>
+<text x="30" y="40" font-size="25" font-weight="bold">Key<tspan fill="#0088FF">Passo</tspan></text>
+<text x="155" y="38" fill="#A0AFC8">| Contatos</text>
+<text x="1045" y="38">Voltar</text>
+<text x="35" y="115" font-size="28" font-weight="bold">Meus contatos</text>
+<text x="35" y="141" fill="#A0AFC8">Organize e encontre seus contatos.</text>
+<rect x="940" y="90" width="175" height="44" rx="9" fill="#0088FF"/>
+<text x="960" y="117" fill="white">+ Novo contato</text>
+<rect x="35" y="165" width="1080" height="45" rx="10" fill="#151B24" stroke="#283344"/>
+<text x="55" y="193" fill="#A0AFC8">Pesquisar nome, celular, e-mail ou ID...</text>
+<text x="1040" y="193" fill="#A0AFC8">Ctrl K</text>
+<text x="35" y="245" fill="#A0AFC8">6 contatos</text>
+<text x="875" y="245">Atualizar | Cartões | Lista</text>
+<rect x="35" y="265" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="294" r="20" fill="#0088FF"/>
+<text x="70" y="299" text-anchor="middle" fill="white">C</text>
+<text x="105" y="293" font-weight="bold">Contato 1</text>
+<text x="105" y="313" font-size="12" fill="#A0AFC8">ID: 1</text><text x="440" y="293" fill="#A0AFC8">Celular</text>
+<text x="650" y="293" fill="#A0AFC8">contato1@example.com</text>
+<text x="1030" y="293" fill="#0088FF">Editar</text><rect x="35" y="330" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="359" r="20" fill="#0088FF"/>
+<text x="70" y="364" text-anchor="middle" fill="white">C</text>
+<text x="105" y="358" font-weight="bold">Contato 2</text>
+<text x="105" y="378" font-size="12" fill="#A0AFC8">ID: 2</text><text x="440" y="358" fill="#A0AFC8">Celular</text>
+<text x="650" y="358" fill="#A0AFC8">contato2@example.com</text>
+<text x="1030" y="358" fill="#0088FF">Editar</text><rect x="35" y="395" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="424" r="20" fill="#0088FF"/>
+<text x="70" y="429" text-anchor="middle" fill="white">C</text>
+<text x="105" y="423" font-weight="bold">Contato 3</text>
+<text x="105" y="443" font-size="12" fill="#A0AFC8">ID: 3</text><text x="440" y="423" fill="#A0AFC8">Celular</text>
+<text x="650" y="423" fill="#A0AFC8">contato3@example.com</text>
+<text x="1030" y="423" fill="#0088FF">Editar</text><rect x="35" y="460" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="489" r="20" fill="#0088FF"/>
+<text x="70" y="494" text-anchor="middle" fill="white">C</text>
+<text x="105" y="488" font-weight="bold">Contato 4</text>
+<text x="105" y="508" font-size="12" fill="#A0AFC8">ID: 4</text><text x="440" y="488" fill="#A0AFC8">Celular</text>
+<text x="650" y="488" fill="#A0AFC8">contato4@example.com</text>
+<text x="1030" y="488" fill="#0088FF">Editar</text><rect x="35" y="525" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="554" r="20" fill="#0088FF"/>
+<text x="70" y="559" text-anchor="middle" fill="white">C</text>
+<text x="105" y="553" font-weight="bold">Contato 5</text>
+<text x="105" y="573" font-size="12" fill="#A0AFC8">ID: 5</text><text x="440" y="553" fill="#A0AFC8">Celular</text>
+<text x="650" y="553" fill="#A0AFC8">contato5@example.com</text>
+<text x="1030" y="553" fill="#0088FF">Editar</text><rect x="35" y="590" width="1080" height="58" rx="12" fill="#151B24" stroke="#283344"/>
+<circle cx="70" cy="619" r="20" fill="#0088FF"/>
+<text x="70" y="624" text-anchor="middle" fill="white">C</text>
+<text x="105" y="618" font-weight="bold">Contato 6</text>
+<text x="105" y="638" font-size="12" fill="#A0AFC8">ID: 6</text><text x="440" y="618" fill="#A0AFC8">Celular</text>
+<text x="650" y="618" fill="#A0AFC8">contato6@example.com</text>
+<text x="1030" y="618" fill="#0088FF">Editar</text>
+</g>
+</svg>
