@@ -1,0 +1,12 @@
+﻿CREATE DATABASE IF NOT EXISTS dbAgenda
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE dbAgenda;
+
+CREATE TABLE IF NOT EXISTS tbContato (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cel VARCHAR(20),
+    email VARCHAR(100)
+);
