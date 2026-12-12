@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="720" viewBox="0 0 1150 720">
+<rect width="1150" height="720" fill="#FFFFFF"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#222222">
+<rect width="1150" height="64" fill="#F0F0F0"/>
+<text x="30" y="40" font-size="25" font-weight="bold">Key<tspan fill="#777777">Passo</tspan></text>
+<text x="155" y="38" fill="#666666">| Contatos</text>
+<text x="1045" y="38">Voltar</text>
+<text x="35" y="115" font-size="28" font-weight="bold">Meus contatos</text>
+<text x="35" y="141" fill="#666666">Organize e encontre seus contatos.</text>
+<rect x="940" y="90" width="175" height="44" rx="9" fill="#777777"/>
+<text x="960" y="117" fill="white">+ Novo contato</text>
+<rect x="35" y="165" width="1080" height="45" rx="10" fill="#F0F0F0" stroke="#999999"/>
+<text x="55" y="193" fill="#666666">Pesquisar nome, celular, e-mail ou ID...</text>
+<text x="1040" y="193" fill="#666666">Ctrl K</text>
+<text x="35" y="245" fill="#666666">6 contatos</text>
+<text x="875" y="245">Atualizar | Cartões | Lista</text>
+<rect x="35" y="265" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="70" cy="294" r="20" fill="#777777"/>
+<text x="70" y="299" text-anchor="middle" fill="white">C</text>
+<text x="105" y="293" font-weight="bold">Contato 1</text>
+<text x="105" y="313" font-size="12" fill="#666666">ID: 1</text><text x="55" y="355" fill="#666666">Celular</text>
+<text x="55" y="378" fill="#666666">contato1@example.com</text>
+<text x="305" y="405" fill="#777777">Editar</text><rect x="400" y="265" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="435" cy="294" r="20" fill="#777777"/>
+<text x="435" y="299" text-anchor="middle" fill="white">C</text>
+<text x="470" y="293" font-weight="bold">Contato 2</text>
+<text x="470" y="313" font-size="12" fill="#666666">ID: 2</text><text x="420" y="355" fill="#666666">Celular</text>
+<text x="420" y="378" fill="#666666">contato2@example.com</text>
+<text x="670" y="405" fill="#777777">Editar</text><rect x="765" y="265" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="800" cy="294" r="20" fill="#777777"/>
+<text x="800" y="299" text-anchor="middle" fill="white">C</text>
+<text x="835" y="293" font-weight="bold">Contato 3</text>
+<text x="835" y="313" font-size="12" fill="#666666">ID: 3</text><text x="785" y="355" fill="#666666">Celular</text>
+<text x="785" y="378" fill="#666666">contato3@example.com</text>
+<text x="1035" y="405" fill="#777777">Editar</text><rect x="35" y="445" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="70" cy="474" r="20" fill="#777777"/>
+<text x="70" y="479" text-anchor="middle" fill="white">C</text>
+<text x="105" y="473" font-weight="bold">Contato 4</text>
+<text x="105" y="493" font-size="12" fill="#666666">ID: 4</text><text x="55" y="535" fill="#666666">Celular</text>
+<text x="55" y="558" fill="#666666">contato4@example.com</text>
+<text x="305" y="585" fill="#777777">Editar</text><rect x="400" y="445" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="435" cy="474" r="20" fill="#777777"/>
+<text x="435" y="479" text-anchor="middle" fill="white">C</text>
+<text x="470" y="473" font-weight="bold">Contato 5</text>
+<text x="470" y="493" font-size="12" fill="#666666">ID: 5</text><text x="420" y="535" fill="#666666">Celular</text>
+<text x="420" y="558" fill="#666666">contato5@example.com</text>
+<text x="670" y="585" fill="#777777">Editar</text><rect x="765" y="445" width="350" height="160" rx="12" fill="#F0F0F0" stroke="#999999"/>
+<circle cx="800" cy="474" r="20" fill="#777777"/>
+<text x="800" y="479" text-anchor="middle" fill="white">C</text>
+<text x="835" y="473" font-weight="bold">Contato 6</text>
+<text x="835" y="493" font-size="12" fill="#666666">ID: 6</text><text x="785" y="535" fill="#666666">Celular</text>
+<text x="785" y="558" fill="#666666">contato6@example.com</text>
+<text x="1035" y="585" fill="#777777">Editar</text>
+</g>
+</svg>
